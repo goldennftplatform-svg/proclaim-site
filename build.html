@@ -28,7 +28,7 @@
   </div>
 
   <h1>Technical detail</h1>
-  <p class="lead">Last updated 2026-11-20. Every number here comes from a public repo or a public CI
+  <p class="lead">Last updated 2026-12-06. Every number here comes from a public repo or a public CI
   run. Re-run the commands yourself rather than trusting this page.</p>
 
   <img src="https://goldennftplatform-svg.github.io/proclaim-site/status.svg" alt="Status by prize: LP-0023, LP-0021, LP-0001" class="status-img">
@@ -38,7 +38,7 @@
     <thead><tr><th>Artifact</th><th>Status</th><th>Evidence</th></tr></thead>
     <tbody>
       <tr><td><strong>proclaim-verify v1.0.0</strong></td><td><span class="pill green">released</span></td><td>Tagged release; clean-clone re-test passed; 11/11 recorded adversarial self-tests; public battle-test kit.</td></tr>
-      <tr><td><strong>proclaim-wallet v1.0.0</strong></td><td><span class="pill green">released</span></td><td>LP-0021 reference SDK + CLI; 23/23 tests, 8/8 attack gates held, CI green on default branch. Mock adapters only.</td></tr>
+      <tr><td><strong>proclaim-wallet v1.1.0</strong></td><td><span class="pill green">released</span></td><td>LP-0021 reference SDK + CLI; 35/35 tests, 8/8 attack gates held, CI green on the default branch. Adds a default-deny privacy transport (SOCKS5, domain-name CONNECT, pinned TLS). Mock adapters only.</td></tr>
     </tbody>
   </table></div>
   <p class="muted">These are the only version-tagged artifacts anyone can download today.</p>
@@ -57,15 +57,17 @@
       <tr><td><code>lp0023-claim-binding</code></td><td>40</td><td>Deployer-claim rejection demo. Toy signature model.</td></tr>
     </tbody>
   </table></div>
-  <p class="muted"><strong>349 passing tests across eight local workspaces plus the wallet SDK.</strong> Fresh-clone verification
+  <p class="muted"><strong>361 passing tests across eight local workspaces plus the wallet SDK.</strong> Fresh-clone verification
   is published with raw logs. This is local reproduction on one machine, not third-party review.</p>
 
   <h2>CI — current result</h2>
   <p>All three jobs are <span class="pill green">passing</span> on the default branch, including
-  the E2E lifecycle against a real standalone sequencer. Run <code>44792441611</code>
-  (<code>1015a8a</code>): build, program-ID assertion, register → update → mark-verified → search,
-  browser reads and the HTTP API all passed. <code>RISC0_DEV_MODE=1</code> was used — this is a
-  lifecycle/read test, not a real-proving result.</p>
+  the E2E lifecycle against a real standalone sequencer. The last fully recorded lifecycle run is
+  <code>44792441611</code> at <code>1015a8a</code>; a later green run is
+  <code>44866915645</code> at <code>b253eac</code>. In the recorded run: build, program-ID
+  assertion, register → update → mark-verified → search, browser reads and the HTTP API all
+  passed. <code>RISC0_DEV_MODE=1</code> was used — this is a lifecycle/read test, not a
+  real-proving result.</p>
   <p>Two real bugs were found and fixed in public on the way there. Run <code>44695605569</code>
   failed because <code>lgs spel -- search</code> prints transaction diagnostics, not decoded
   entries — fixed in <code>3d8fd86</code>. Run <code>44781784603</code> then failed at
@@ -84,10 +86,22 @@
     </tbody>
   </table></div>
 
+  <h2>Checked, not shipped — LEZ folder publishing</h2>
+  <p>2026-12-06: I checked the live LEZ folder-publishing route (ChunkTech 0.3.0 /
+  <code>lez-chunk</code>, LEZ v0.4.1). The published v1 format verifies against all six of its
+  test vectors, and a three-file test folder (844 B, two folder lists) plans to <strong>5
+  pieces, about 14M LEZ and about 10 minutes</strong>. It is not usable on this machine yet: no
+  Linux build of the 0.19 app line is published, and the LEZ account is unfunded. Nothing was
+  uploaded. This is a format and cost check, not a deployment, and it does not change any prize
+  status.
+  <a href="https://github.com/jefdiesel/chunktech/tree/main/logos" target="_blank" rel="noopener">Format and CLI source →</a></p>
+
   <h2>Hard blockers</h2>
   <ul class="checks">
     <li>E2E lifecycle is green on a local sequencer. Nothing has been deployed to a public chain.</li>
-    <li>Official testnet 0.4 is live at <code>https://testnet.lez.logos.co</code>, but nothing has been deployed there.</li>
+    <li>The official LEZ testnet is live at <code>https://testnet.lez.logos.co</code>, but
+    nothing has been deployed there. Our tested guest and CLI target LEZ v0.4.0-rc3; the current
+    LEZ release is v0.4.1 and there has been no retest since the 2026-11-20 attempt.</li>
     <li>No on-chain verifier, no Basecamp GUI, no third-party apps.</li>
     <li>Adoption needs real independent people over at least two months. Zero today; cannot be manufactured.</li>
   </ul>

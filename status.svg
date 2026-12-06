@@ -16,5 +16,5 @@
       <rect x="60" y="280" width="760" height="12" rx="6" fill="#1e293b"/>
       <rect x="60" y="280" width="38.0" height="12" rx="6" fill="#6ee7ff"/>
   </g>
-  <text x="60" y="326" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#64748b">326 passing tests across eight local workspaces · E2E CI still failing</text>
+  <text x="60" y="326" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#64748b">361 passing tests (326 workspaces + 35 wallet SDK) · E2E CI green on a local sequencer · 0 users, 0 deployments</text>
 </svg>
